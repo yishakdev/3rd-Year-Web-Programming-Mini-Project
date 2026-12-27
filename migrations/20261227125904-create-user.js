@@ -11,15 +11,20 @@ module.exports = {
       },
       name: {
         type: Sequelize.STRING,
+        allowNull: false,
       },
       email: {
         type: Sequelize.STRING,
+        allowNull: false,
       },
       password: {
         type: Sequelize.STRING,
+        allowNull: false,
       },
       role: {
         type: Sequelize.ENUM("admin", "student", "clearance_officer"),
+        allowNull: false,
+        defaultValue: "student",
       },
       createdAt: {
         allowNull: false,
