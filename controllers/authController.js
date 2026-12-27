@@ -10,7 +10,7 @@ module.exports = {
         return res.redirect("/admin/dashboard");
       } else if (userRole === "student") {
         return res.redirect("/student/dashboard");
-      } else if (userRole === "clearance-officer") {
+      } else if (userRole === "clearance_officer") {
         return res.redirect("/officer/dashboard");
       }
     }
