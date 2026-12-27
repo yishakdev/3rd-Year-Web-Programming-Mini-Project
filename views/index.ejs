@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+
+    <title>ARU Clearance Management System</title>
+
+    <link rel="icon" type="image/x-icon" href="/public/images/favicon.ico" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Merriweather+Sans:400,700"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Merriweather:400,300,300italic,400italic,700,700italic"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.css"
+      rel="stylesheet"
+    />
+    <link href="/public/styles/style.css" rel="stylesheet" />
+  </head>
+  <body id="page-top">
+    <nav
+      class="navbar navbar-expand-lg navbar-light fixed-top py-3"
+      id="mainNav"
+    >
+      <div class="container px-4 px-lg-5">
+        <a class="navbar-brand" href="/">
+          <img
+            src="/public/images/aru_logo.jpg"
+            alt="ARU Logo"
+            style="height: 60px; width: auto"
+          />
+          <span class="ms-3">Arsi University</span>
+        </a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div class="container px-4 px-lg-5 h-100">
+        <div
+          class="row gx-4 gx-lg-5 h-100 align-items-center justify-content-center text-center"
+        >
+          <div class="col-lg-8 align-self-end">
+            <h1 class="text-white font-weight-bold">
+              ARU Clearance Management System
+            </h1>
+            <hr class="divider" />
+          </div>
+          <div class="col-lg-8 align-self-baseline">
+            <p class="text-white-75 mb-5">
+              Welcome to the ARU Clearance Management System. Please log in to
+              access your account.
+            </p>
+            <a class="btn btn-primary btn-xl" href="/login"> Login </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <footer class="bg-light py-5">
+      <div class="container px-4 px-lg-5">
+        <div class="small text-center text-muted">
+          Copyright &copy; 2026 - ARU Clearance Management System
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/public/javascript/scripts.js"></script>
+
+    <script>
+      window.addEventListener("DOMContentLoaded", (event) => {
+        // Navbar shrink function
+        var navbarShrink = function () {
+          const navbarCollapsible = document.body.querySelector("#mainNav");
+          if (!navbarCollapsible) {
+            return;
+          }
+          if (window.scrollY === 0) {
+            navbarCollapsible.classList.remove("navbar-shrink");
+          } else {
+            navbarCollapsible.classList.add("navbar-shrink");
+          }
+        };
+
+        // Shrink the navbar
+        navbarShrink();
+
+        // Shrink the navbar when page is scrolled
+        document.addEventListener("scroll", navbarShrink);
+
+        // Activate Bootstrap scrollspy on the main nav element
+        const mainNav = document.body.querySelector("#mainNav");
+        if (mainNav) {
+          new bootstrap.ScrollSpy(document.body, {
+            target: "#mainNav",
+            rootMargin: "0px 0px -40%",
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

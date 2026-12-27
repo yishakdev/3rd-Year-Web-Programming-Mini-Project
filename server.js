@@ -1,12 +1,11 @@
-import express from "express";
-import dotenv from "dotenv";
-import path from "path";
-import router from "./routes/routes.js";
+const express = require("express");
+const path = require("path");
+const router = require("./routes/routes.js");
+require("dotenv").config();
 
 // Intialization
 const app = express();
-dotenv.config();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT;
 
 // Middleware
 app.use(express.json());
