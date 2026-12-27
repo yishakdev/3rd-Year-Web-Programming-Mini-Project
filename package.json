@@ -10,7 +10,7 @@
   "keywords": [],
   "author": "Yishak Abraham",
   "license": "MIT",
-  "type": "module",
+  "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
