@@ -15,6 +15,8 @@ const {
   showAdminOfficersPage,
   handleCreateOfficerRequest,
   handleDeleteOfficerRequest,
+  showAdminClearanceRequestsPage,
+  handleUpdateClearanceRequestStatus,
 } = require("../controllers/adminController.js");
 
 const router = express.Router();
@@ -56,6 +58,18 @@ router.post(
   checkAuth,
   checkAdmin,
   handleDeleteOfficerRequest,
+);
+router.get(
+  "/admin/clearance-requests",
+  checkAuth,
+  checkAdmin,
+  showAdminClearanceRequestsPage,
+);
+router.get(
+  "/admin/clearance-requests/update/:id",
+  checkAuth,
+  checkAdmin,
+  handleUpdateClearanceRequestStatus,
 );
 
 module.exports = router;

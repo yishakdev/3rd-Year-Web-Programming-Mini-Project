@@ -212,7 +212,7 @@ module.exports = {
         ],
       });
 
-      res.render("admin/clearance_requests", {
+      res.render("admin/requests", {
         user: req.session.user,
         error: null,
         clearanceRequests: clearanceRequests,
