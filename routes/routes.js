@@ -15,7 +15,15 @@ const {
   showAdminOfficersPage,
   handleCreateOfficerRequest,
   handleDeleteOfficerRequest,
+  showAdminClearanceRequestsPage,
+  handleUpdateClearanceRequestStatus,
 } = require("../controllers/adminController.js");
+const checkOfficer = require("../middlewares/checkOfficer.js");
+const {
+  showOfficerDashboard,
+  showOfficerClearanceRequestsPage,
+  handleUpdateClearanceRequestStatusFromOfficer,
+} = require("../controllers/officerController.js");
 
 const router = express.Router();
 
@@ -56,6 +64,33 @@ router.post(
   checkAuth,
   checkAdmin,
   handleDeleteOfficerRequest,
+);
+router.get(
+  "/admin/clearance-requests",
+  checkAuth,
+  checkAdmin,
+  showAdminClearanceRequestsPage,
+);
+router.get(
+  "/admin/clearance-requests/update/:id",
+  checkAuth,
+  checkAdmin,
+  handleUpdateClearanceRequestStatus,
+);
+
+// Officer Routes
+router.get("/officer/dashboard", checkAuth, checkOfficer, showOfficerDashboard);
+router.get(
+  "/officer/clearance-requests",
+  checkAuth,
+  checkOfficer,
+  showOfficerClearanceRequestsPage,
+);
+router.get(
+  "/officer/clearance-requests/update/:id",
+  checkAuth,
+  checkOfficer,
+  handleUpdateClearanceRequestStatusFromOfficer,
 );
 
 module.exports = router;
