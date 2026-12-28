@@ -18,6 +18,12 @@ const {
   showAdminClearanceRequestsPage,
   handleUpdateClearanceRequestStatus,
 } = require("../controllers/adminController.js");
+const checkOfficer = require("../middlewares/checkOfficer.js");
+const {
+  showOfficerDashboard,
+  showOfficerClearanceRequestsPage,
+  handleUpdateClearanceRequestStatusFromOfficer,
+} = require("../controllers/officerController.js");
 
 const router = express.Router();
 
@@ -70,6 +76,21 @@ router.get(
   checkAuth,
   checkAdmin,
   handleUpdateClearanceRequestStatus,
+);
+
+// Officer Routes
+router.get("/officer/dashboard", checkAuth, checkOfficer, showOfficerDashboard);
+router.get(
+  "/officer/clearance-requests",
+  checkAuth,
+  checkOfficer,
+  showOfficerClearanceRequestsPage,
+);
+router.get(
+  "/officer/clearance-requests/update/:id",
+  checkAuth,
+  checkOfficer,
+  handleUpdateClearanceRequestStatusFromOfficer,
 );
 
 module.exports = router;

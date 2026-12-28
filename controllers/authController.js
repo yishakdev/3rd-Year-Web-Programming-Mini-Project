@@ -52,13 +52,11 @@ module.exports = {
 
       if (user.role === "admin") {
         return res.redirect("/admin/dashboard");
-      } else if (user.role === "student") {
-        return res.redirect("/student/dashboard");
-      } else if (user.role === "clearance-officer") {
+      } else if (user.role === "clearance_officer") {
         return res.redirect("/officer/dashboard");
+      } else {
+        return res.redirect("/student/dashboard");
       }
-
-      return res.redirect("/dashboard");
     } catch (error) {
       console.error("Error during login:", error);
       return res.status(500).json({ message: "Internal server error." });

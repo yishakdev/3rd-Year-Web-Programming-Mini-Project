@@ -227,7 +227,7 @@ module.exports = {
     const { status } = req.body;
 
     if (!["pending", "approved", "rejected"].includes(status)) {
-      return res.status(400).render("admin/clearance_requests", {
+      return res.status(400).render("admin/requests", {
         user: req.session.user,
         clearanceRequests: [],
         error: "Invalid status value.",
@@ -239,7 +239,7 @@ module.exports = {
         await models.ClearanceRequest.findByPk(requestId);
 
       if (!clearanceRequest) {
-        return res.status(404).render("admin/clearance_requests", {
+        return res.status(404).render("admin/requests", {
           user: req.session.user,
           clearanceRequests: [],
           error: "Clearance request not found.",
@@ -252,7 +252,7 @@ module.exports = {
       res.redirect("/admin/clearance-requests");
     } catch (error) {
       console.error("Error updating clearance request status:", error);
-      res.status(500).render("admin/clearance_requests", {
+      res.status(500).render("admin/requests", {
         user: req.session.user,
         error: "Internal server error.",
       });
