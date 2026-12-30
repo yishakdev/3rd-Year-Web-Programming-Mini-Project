@@ -24,6 +24,12 @@ const {
   showOfficerClearanceRequestsPage,
   handleUpdateClearanceRequestStatusFromOfficer,
 } = require("../controllers/officerController.js");
+const checkStudent = require("../middlewares/checkStudent.js");
+const {
+  showStudentDashboard,
+  showClearanceRequestsPage,
+  createClearanceRequest,
+} = require("../controllers/studentController.js");
 
 const router = express.Router();
 
@@ -86,11 +92,26 @@ router.get(
   checkOfficer,
   showOfficerClearanceRequestsPage,
 );
-router.get(
+router.post(
   "/officer/clearance-requests/update/:id",
   checkAuth,
   checkOfficer,
   handleUpdateClearanceRequestStatusFromOfficer,
+);
+
+// Student Routes
+router.get("/student/dashboard", checkAuth, checkStudent, showStudentDashboard);
+router.get(
+  "/student/clearance-requests",
+  checkAuth,
+  checkStudent,
+  showClearanceRequestsPage,
+);
+router.post(
+  "/student/clearance-requests/create",
+  checkAuth,
+  checkStudent,
+  createClearanceRequest,
 );
 
 module.exports = router;
